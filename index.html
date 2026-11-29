@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sponsor Aesthetic Business Masters 2027</title>
+<style>/* ABM brand: slate, cream, sand on velvet; Sakkal Majalla and Arial. The Awards block keeps its navy, rose, curtains and stardust. */
+@font-face { font-family: "ABM Majalla"; src: url("media/majalla.ttf") format("truetype"); font-display: swap; }
+:root { --slate:#606C7C; --cream:#F9F5ED; --ivory:#FFFBF3; --sand:#D5CCB2; --linen:#E3E1CC; --shade:#0d121b; --deep:#3D4654; --rose:#D4B6B4; --navy:#112E44;
+  --display:"ABM Majalla","Sakkal Majalla",Majalla,Georgia,serif; --text:Arial,Helvetica,sans-serif; --pad:clamp(22px,4.2vw,64px); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--shade); color: var(--ivory); font: 16px/1.65 var(--text); overflow-x: clip; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+.wrap { width: min(1180px, 100% - 2 * var(--pad)); margin-inline: auto; }
+.narrow { max-width: min(620px, 100% - 2 * var(--pad)); text-align: center; }
+.caps { font-size: 11px; letter-spacing: .26em; text-transform: uppercase; }
+h1, h2, h3, blockquote, .quote, .lede, .strap, time, dt, .bleed-line, cite { font-family: var(--display); font-weight: 400; }
+h1 { font-size: clamp(68px, 10vw, 132px); line-height: .82; margin: 18px 0 24px; }
+h2 { font-size: clamp(50px, 6.4vw, 82px); line-height: .88; margin: 14px 0 22px; }
+h3 { font-size: 36px; line-height: .92; }
+em { font-style: italic; color: var(--sand); }
+.cream em, .panel em { color: var(--slate); }
+.eyebrow { color: var(--sand); }
+.cream .eyebrow { color: var(--slate); }
+.lede { font-size: clamp(27px, 2.6vw, 34px); line-height: 1.12; color: var(--linen); }
+.copy { color: var(--linen); max-width: 46ch; margin-inline: auto; }
+.cream .copy, .panel .copy { color: var(--deep); }
+
+.top { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: 22px; border-bottom: 1px solid rgba(213,204,178,.3); }
+.top img { width: min(250px, 62vw); }
+.top a { padding-block: 12px; }
+
+.cta { width: min(410px, 100%); margin: 34px auto 0; }
+.button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 84px; padding: 18px 20px; text-align: center; background: var(--ivory); color: var(--slate); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; box-shadow: inset 0 0 0 4px var(--ivory), inset 0 0 0 5px rgba(96,108,124,.45); }
+.button .arrow { transition: transform .3s; }
+.button:hover .arrow { transform: translateX(6px); }
+.button.rose { background: var(--rose); color: var(--navy); box-shadow: inset 0 0 0 4px var(--rose), inset 0 0 0 5px rgba(17,46,68,.45); }
+.button.slate, .cream .button { background: var(--slate); color: var(--ivory); box-shadow: inset 0 0 0 4px var(--slate), inset 0 0 0 5px rgba(255,251,243,.5); }
+
+.hero { background: linear-gradient(rgba(13,18,27,.35), rgba(13,18,27,.75)), var(--shade) url("media/tx/velvet.webp") center top / cover; padding-block: 36px 40px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(30px, 5vw, 70px); align-items: center; }
+.hero .cta { margin-inline: 0; }
+.cities { margin-top: 26px; color: var(--sand); line-height: 2.2; }
+.frame { padding: 11px; background: var(--cream) url("media/tx/bloom-sand.webp") center / cover; box-shadow: 16px 18px 0 -1px rgba(96,108,124,.55), 0 36px 60px rgba(0,0,0,.34); margin-right: 16px; }
+.frame img { width: 100%; }
+.hero-photo img { aspect-ratio: 4 / 3; object-fit: cover; }
+
+.join { display: flex; align-items: center; gap: 20px; padding: 26px var(--pad); background: var(--shade); }
+.join i { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(213,204,178,.55), transparent); }
+.join img { width: 124px; height: 124px; }
+
+.sec { padding-block: clamp(64px, 8vw, 110px); }
+.proof { background: linear-gradient(rgba(13,18,27,.5), rgba(13,18,27,.82)), var(--shade) url("media/tx/drape-slate.webp") center top / cover; }
+.cream { color: var(--deep); background: linear-gradient(rgba(249,245,237,.88), rgba(249,245,237,.8)), var(--cream) url("media/tx/bloom-sand.webp") center / cover; }
+.cream h2 { color: var(--navy); }
+.velvet { background: linear-gradient(rgba(13,18,27,.45), rgba(13,18,27,.8)), var(--shade) url("media/tx/velvet-ink.webp") center top / cover; }
+.two { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.85fr); gap: clamp(36px, 6vw, 90px); align-items: center; }
+
+.carousel { max-width: 420px; margin: 38px auto 0; }
+.slides { display: grid; margin-right: 16px; }
+.ready .slide { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .45s; }
+.ready .slide.on { visibility: visible; opacity: 1; }
+.card { background: linear-gradient(rgba(255,251,243,.86), rgba(255,251,243,.86)), var(--ivory) url("media/tx/bloom-sand.webp") center / cover; color: var(--deep); border: 1px solid var(--sand); padding: 15px 15px 28px; text-align: center; box-shadow: inset 0 0 0 7px rgba(255,251,243,.72), inset 0 0 0 8px rgba(96,108,124,.3), 8px 9px 0 rgba(213,204,178,.75), 16px 18px 0 rgba(96,108,124,.45); }
+.screen video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; background: var(--navy); }
+.quote { font-size: 31px; line-height: 1.05; margin: 20px 6px 14px; color: var(--navy); }
+cite { display: block; font-style: normal; font-size: 28px; line-height: 1.1; }
+.way { padding: 40px 26px; text-align: left; }
+.way .num { font: 400 40px/1 var(--display); color: var(--slate); }
+.way h3 { font-size: 46px; margin: 14px 0 6px; color: var(--navy); }
+.strap { font-size: 25px; line-height: 1.1; color: var(--slate); margin-bottom: 18px; }
+.way ul { list-style: none; }
+.way li { padding: 11px 0; border-top: 1px solid rgba(96,108,124,.25); font-size: 14px; }
+.word { padding: 40px 28px; display: flex; flex-direction: column; justify-content: center; }
+.word blockquote { font-size: 27px; line-height: 1.12; color: var(--navy); }
+.word figcaption { margin-top: 26px; padding-top: 18px; border-top: 1px solid rgba(96,108,124,.3); }
+.controls { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 40px; }
+.controls[hidden] { display: none; }
+.controls div { display: flex; align-items: center; gap: 12px; }
+.controls button { width: 48px; height: 48px; background: none; border: 1px solid currentColor; color: inherit; font-size: 18px; cursor: pointer; }
+.count { font-size: 11px; letter-spacing: .1em; }
+
+.why, .dates, .steps { list-style: none; }
+.why li { display: grid; grid-template-columns: 46px 1fr; padding: 20px 0; border-top: 1px solid rgba(96,108,124,.3); }
+.why .num { font: 400 28px/1 var(--display); color: var(--slate); grid-row: span 2; }
+.why h3 { color: var(--navy); margin-bottom: 6px; }
+.why p { grid-column: 2; font-size: 15px; }
+.dates li { padding: 18px 0 18px 26px; border-left: 1px solid rgba(213,204,178,.45); position: relative; }
+.dates li::before { content: ""; position: absolute; left: -5px; top: 30px; width: 9px; height: 9px; border-radius: 50%; background: var(--sand); }
+.dates li.star::before { background: var(--rose); box-shadow: 0 0 0 6px rgba(212,182,180,.22); }
+.dates time { font-size: 27px; color: var(--sand); }
+.dates p { font-size: 13px; color: var(--linen); margin-top: 6px; }
+.dates .star time { color: var(--rose); }
+
+.reach { background: var(--slate); padding-block: 44px; }
+.reach dl { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 24px; text-align: center; }
+.reach dt { font-size: clamp(48px, 6vw, 72px); line-height: 1; }
+.reach dd { font-size: 9px; }
+
+.awards { position: relative; isolation: isolate; text-align: center; padding-block: clamp(70px, 9vw, 120px); --drape: clamp(30px, 14vw, 230px);
+  background: linear-gradient(rgba(12,34,54,.72), rgba(12,34,54,.86)), var(--navy) url("media/tex/navy-velvet.jpg") center top / min(100%, 900px) auto; }
+.awards em, .awards .eyebrow { color: #E7BDB9; }
+.drape { position: absolute; top: 0; width: var(--drape); height: min(100%, 880px); z-index: 0; pointer-events: none; background: url("media/tex/curtain-left.jpg") top left / cover;
+  mask-image: linear-gradient(transparent, #000 6%, #000 76%, transparent), linear-gradient(90deg, #000 68%, transparent); mask-composite: intersect; -webkit-mask-image: linear-gradient(transparent, #000 6%, #000 76%, transparent), linear-gradient(90deg, #000 68%, transparent); -webkit-mask-composite: source-in; }
+.drape.left { left: 0; }
+.drape.right { right: 0; background-image: url("media/tex/curtain-right.jpg"); background-position: top right; mask-image: linear-gradient(transparent, #000 6%, #000 76%, transparent), linear-gradient(270deg, #000 68%, transparent); -webkit-mask-image: linear-gradient(transparent, #000 6%, #000 76%, transparent), linear-gradient(270deg, #000 68%, transparent); }
+.dust { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .75; background-image: url("media/tex/stardust.svg"), url("media/tex/stardust.svg"); background-size: 600px 900px, 390px 585px; background-position: 0 0, 170px 220px; animation: dust 46s linear infinite; }
+@keyframes dust { to { background-position: 0 900px, 170px 1390px; } }
+.inner { position: relative; z-index: 1; max-width: min(760px, 100% - 2 * var(--drape) - 8px); }
+.screenframe { margin-top: 36px; }
+.screenframe video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: 8px solid var(--ivory); outline: 1px solid var(--rose); }
+.screenframe figcaption { display: flex; justify-content: space-between; align-items: center; gap: 8px 14px; flex-wrap: wrap; margin-top: 12px; color: #E7BDB9; }
+.screenframe .caps { font-size: 9px; }
+.hold { background: none; border: 0; border-bottom: 1px solid rgba(212,182,180,.6); color: var(--ivory); min-height: 44px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
+.trophy { height: clamp(210px, 28vw, 320px); width: auto; margin: 34px auto 0; filter: drop-shadow(0 0 24px rgba(255,170,205,.45)); }
+.aside { margin-top: 26px; font-size: 13px; }
+.aside a { display: inline-block; padding-block: 10px; border-bottom: 1px solid var(--rose); }
+
+.bleed { background: var(--shade); }
+.bleed img { width: 100%; height: clamp(280px, 52vw, 620px); object-fit: cover; mask-image: linear-gradient(#000 70%, transparent); -webkit-mask-image: linear-gradient(#000 70%, transparent); }
+.bleed figcaption { text-align: center; padding-block: 8px 40px; }
+.bleed-line { font-size: clamp(42px, 5.4vw, 70px); line-height: .95; }
+
+.panel { color: var(--deep); background: linear-gradient(rgba(249,245,237,.84), rgba(249,245,237,.84)), var(--cream) url("media/tx/bloom-sand.webp") center / cover; padding: 46px 24px; border: 1px solid #fff; outline: 1px solid rgba(96,108,124,.35); outline-offset: -11px; box-shadow: 0 34px 80px rgba(0,0,0,.45); }
+.panel > img { margin: 0 auto 8px; width: 110px; }
+.panel h2 { color: var(--navy); }
+.steps { margin: 28px auto 0; max-width: 360px; text-align: left; }
+.steps li { display: grid; grid-template-columns: 34px 1fr; padding: 13px 0; border-top: 1px solid rgba(96,108,124,.3); font-size: 14px; }
+.steps b { font: 400 26px/1 var(--display); color: var(--slate); }
+.foot { background: var(--shade); padding: 40px var(--pad) 56px; }
+.foot img { width: min(210px, 60%); margin-inline: auto; }
+
+@media (max-width: 760px) {
+  .hero-grid, .two { grid-template-columns: minmax(0,1fr); }
+  .hero-copy { text-align: center; }
+  .hero .cta { margin-inline: auto; }
+  .hero-photo { order: -1; }
+  .reach dl { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .awards { --drape: 30px; }
+  .drape { width: 38px; }
+  .screenframe video { aspect-ratio: 4 / 3; border-width: 5px; }
+}
+@media (prefers-reduced-motion: reduce) { .dust { animation: none; } .ready .slide { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+<header class="top wrap"><img src="media/web-horizontal-white.png" alt="Aesthetic Business Masters"><a class="caps" href="#enquire">Enquire</a></header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow caps">Sponsorship and exhibiting · 2027</p>
+      <h1>Put your brand <em>in the room.</em></h1>
+      <p class="lede">Put your brand directly in front of Australia's most motivated clinic owners, practice managers, nurses and aesthetic professionals.</p>
+      <div class="cta"><a class="button " href="mailto:nicole@aestheticcoach.com.au?subject=ABM%202027%20sponsorship%20prospectus"><span>Request the sponsorship prospectus</span><svg class="arrow" viewBox="0 0 34 12" width="34" height="12" aria-hidden="true" focusable="false"><path d="M0 6h32M27 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1"/></svg></a></div>
+      <p class="cities caps">Sydney · Melbourne · Brisbane · Perth · The Awards</p>
+    </div>
+    <figure class="frame hero-photo"><img src="media/panel.jpg" alt="A panel on stage at an Aesthetic Business Masters event, seen from the audience"></figure>
+  </div>
+</section>
+<div class="join join-dark" aria-hidden="true"><i></i><img data-spin="0.12" src="media/tx/seal-white.webp" alt="" width="124" height="124"><i></i></div>
+<section class="sec proof">
+  <div class="wrap narrow">
+    <p class="eyebrow caps">Sponsors and exhibitors · Perth 2026</p>
+    <h2>Hear it from our <em>past sponsors.</em></h2>
+    <p class="copy">Filmed at the Aesthetic Business Masters conference in Perth, 21 September 2026. Tap to play.</p>
+    <div class="carousel" role="region" aria-label="Past sponsors and exhibitors"><div class="slides"><figure class="slide card voice" data-title="Shelby, Idenel">
+            <div class="screen"><video controls playsinline preload="none" poster="media/voices/v01.jpg" aria-label="Shelby of Idenel speaking at ABM Perth"><source src="media/voices/v01.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="media/voices/v01.vtt" default></video></div>
+            <figcaption><p class="quote">“As for our business, it has really reaped the benefits”</p><cite>Shelby</cite><span class="caps">Idenel</span></figcaption>
+          </figure><figure class="slide card voice" data-title="Mark, Hitech Medical">
+            <div class="screen"><video controls playsinline preload="none" poster="media/voices/v06.jpg" aria-label="Mark of Hitech Medical speaking at ABM Perth"><source src="media/voices/v06.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="media/voices/v06.vtt" default></video></div>
+            <figcaption><p class="quote">“We&#x27;ll be back year after year after year”</p><cite>Mark</cite><span class="caps">Hitech Medical</span></figcaption>
+          </figure><figure class="slide card voice" data-title="April, Nurses Choice">
+            <div class="screen"><video controls playsinline preload="none" poster="media/voices/v09.jpg" aria-label="April of Nurses Choice speaking at ABM Perth"><source src="media/voices/v09.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="media/voices/v09.vtt" default></video></div>
+            <figcaption><p class="quote">“It&#x27;s a great way to meet my new wholesale accounts but also my current wholesale accounts in person”</p><cite>April</cite><span class="caps">Nurses Choice</span></figcaption>
+          </figure><figure class="slide card voice" data-title="Renee, SQT Biomicroneedling Australia">
+            <div class="screen"><video controls playsinline preload="none" poster="media/voices/v03.jpg" aria-label="Renee of SQT Biomicroneedling Australia speaking at ABM Perth"><source src="media/voices/v03.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="media/voices/v03.vtt" default></video></div>
+            <figcaption><p class="quote">“So proud to be a sponsor at today&#x27;s event”</p><cite>Renee</cite><span class="caps">SQT Biomicroneedling Australia</span></figcaption>
+          </figure><figure class="slide card voice" data-title="Catherine, Epicutis">
+            <div class="screen"><video controls playsinline preload="none" poster="media/voices/v02.jpg" aria-label="Catherine of Epicutis speaking at ABM Perth"><source src="media/voices/v02.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="media/voices/v02.vtt" default></video></div>
+            <figcaption><p class="quote">“We have incredible results talking to engaged professionals in this industry”</p><cite>Catherine</cite><span class="caps">Epicutis</span></figcaption>
+          </figure><figure class="slide card voice" data-title="Candice, Alma Lasers">
+            <div class="screen"><video controls playsinline preload="none" poster="media/voices/v13.jpg" aria-label="Candice of Alma Lasers speaking at ABM Perth"><source src="media/voices/v13.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="media/voices/v13.vtt" default></video></div>
+            <figcaption><p class="quote">“It is a fabulous conference run by Alfie and Nicole”</p><cite>Candice</cite><span class="caps">Alma Lasers</span></figcaption>
+          </figure><figure class="slide card voice" data-title="Paul, Omniderm">
+            <div class="screen"><video controls playsinline preload="none" poster="media/voices/v04.jpg" aria-label="Paul of Omniderm speaking at ABM Perth"><source src="media/voices/v04.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="media/voices/v04.vtt" default></video></div>
+            <figcaption><p class="quote">“It&#x27;s been fantastic for us so far”</p><cite>Paul</cite><span class="caps">Omniderm</span></figcaption>
+          </figure><figure class="slide card voice" data-title="Francisco, Podium">
+            <div class="screen"><video controls playsinline preload="none" poster="media/voices/v08.jpg" aria-label="Francisco of Podium speaking at ABM Perth"><source src="media/voices/v08.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="media/voices/v08.vtt" default></video></div>
+            <figcaption><p class="quote">“These events are getting better and better and better every single time I come to them”</p><cite>Francisco</cite><span class="caps">Podium</span></figcaption>
+          </figure><figure class="slide card voice" data-title="Natasha, Circadia Australia">
+            <div class="screen"><video controls playsinline preload="none" poster="media/voices/v05.jpg" aria-label="Natasha of Circadia Australia speaking at ABM Perth"><source src="media/voices/v05.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="media/voices/v05.vtt" default></video></div>
+            <figcaption><p class="quote">“The calibre of attendees and speakers are just second to none”</p><cite>Natasha</cite><span class="caps">Circadia Australia</span></figcaption>
+          </figure><figure class="slide card voice" data-title="Phil, Monesthetica">
+            <div class="screen"><video controls playsinline preload="none" poster="media/voices/v07.jpg" aria-label="Phil of Monesthetica speaking at ABM Perth"><source src="media/voices/v07.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="media/voices/v07.vtt" default></video></div>
+            <figcaption><p class="quote">“We&#x27;ve thought they&#x27;ve levelled up again this year”</p><cite>Phil</cite><span class="caps">Monesthetica</span></figcaption>
+          </figure><figure class="slide card voice" data-title="Michael, Elite Projects">
+            <div class="screen"><video controls playsinline preload="none" poster="media/voices/v10.jpg" aria-label="Michael of Elite Projects speaking at ABM Perth"><source src="media/voices/v10.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="media/voices/v10.vtt" default></video></div>
+            <figcaption><p class="quote">“The calibre of people coming through has been excellent”</p><cite>Michael</cite><span class="caps">Elite Projects</span></figcaption>
+          </figure><figure class="slide card voice" data-title="Redox Skin Labs, Exhibitor">
+            <div class="screen"><video controls playsinline preload="none" poster="media/voices/v11.jpg" aria-label="Redox Skin Labs of Exhibitor speaking at ABM Perth"><source src="media/voices/v11.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="media/voices/v11.vtt" default></video></div>
+            <figcaption><p class="quote">“An opportunity for people in the industry to connect, to network, to learn new things”</p><cite>Redox Skin Labs</cite><span class="caps">Exhibitor</span></figcaption>
+          </figure><figure class="slide card voice" data-title="Frances, Advanced Cosmeceuticals">
+            <div class="screen"><video controls playsinline preload="none" poster="media/voices/v12.jpg" aria-label="Frances of Advanced Cosmeceuticals speaking at ABM Perth"><source src="media/voices/v12.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="media/voices/v12.vtt" default></video></div>
+            <figcaption><p class="quote">“One thing I&#x27;ve loved is just how organised the event is”</p><cite>Frances</cite><span class="caps">Advanced Cosmeceuticals</span></figcaption>
+          </figure><figure class="slide card voice" data-title="Vivian, Exhibitor">
+            <div class="screen"><video controls playsinline preload="none" poster="media/voices/v14.jpg" aria-label="Vivian of Exhibitor speaking at ABM Perth"><source src="media/voices/v14.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="media/voices/v14.vtt" default></video></div>
+            <figcaption><p class="quote">“They&#x27;re just super organised and just go above and beyond”</p><cite>Vivian</cite><span class="caps">Exhibitor</span></figcaption>
+          </figure><figure class="slide card voice" data-title="Charlotte, AST, Candela devices">
+            <div class="screen"><video controls playsinline preload="none" poster="media/voices/v15.jpg" aria-label="Charlotte of AST, Candela devices speaking at ABM Perth"><source src="media/voices/v15.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="media/voices/v15.vtt" default></video></div>
+            <figcaption><p class="quote">“It&#x27;s been an amazing opportunity to be here today”</p><cite>Charlotte</cite><span class="caps">AST, Candela devices</span></figcaption>
+          </figure><figure class="slide card voice" data-title="Tanya, Elegantia">
+            <div class="screen"><video controls playsinline preload="none" poster="media/voices/v16.jpg" aria-label="Tanya of Elegantia speaking at ABM Perth"><source src="media/voices/v16.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="media/voices/v16.vtt" default></video></div>
+            <figcaption><p class="quote">“A lot of energy, positivity, excitement, beautiful location”</p><cite>Tanya</cite><span class="caps">Elegantia</span></figcaption>
+          </figure><figure class="slide card voice" data-title="Rhian, Vital Health Skincare">
+            <div class="screen"><video controls playsinline preload="none" poster="media/voices/v17.jpg" aria-label="Rhian of Vital Health Skincare speaking at ABM Perth"><source src="media/voices/v17.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="media/voices/v17.vtt" default></video></div>
+            <figcaption><p class="quote">“Everyone&#x27;s been very welcoming, very friendly”</p><cite>Rhian</cite><span class="caps">Vital Health Skincare</span></figcaption>
+          </figure><figure class="slide card voice" data-title="Rosie, Ivy League">
+            <div class="screen"><video controls playsinline preload="none" poster="media/voices/v18.jpg" aria-label="Rosie of Ivy League speaking at ABM Perth"><source src="media/voices/v18.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="media/voices/v18.vtt" default></video></div>
+            <figcaption><p class="quote">“The opportunity that we were able to share with all the kind of innovative and leading industry experts”</p><cite>Rosie</cite><span class="caps">Ivy League</span></figcaption>
+          </figure></div><div class="controls" hidden><span class="caps">Next sponsor</span><div><button type="button" data-step="-1" aria-label="Previous">&larr;</button><span class="count" aria-live="polite"></span><button type="button" data-step="1" aria-label="Next">&rarr;</button></div></div></div>
+    <div class="cta"><a class="button " href="mailto:nicole@aestheticcoach.com.au?subject=ABM%202027%20sponsorship%20prospectus"><span>Request the sponsorship prospectus</span><svg class="arrow" viewBox="0 0 34 12" width="34" height="12" aria-hidden="true" focusable="false"><path d="M0 6h32M27 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1"/></svg></a></div>
+  </div>
+</section>
+
+<section class="sec cream">
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow caps">Why partner with us</p>
+      <h2>Quality over quantity, <em>every time.</em></h2>
+      <ol class="why"><li><span class="num">01</span><h3>A curated audience</h3><p>Bespoke events attracting clinic owners, practice managers, nursepreneurs and franchise owners. Decision-makers who take action.</p></li><li><span class="num">02</span><h3>Built to bring leads</h3><p>Social media, podcast, email and event presence that converts.</p></li><li><span class="num">03</span><h3>Limited exhibitors</h3><p>Exhibitor numbers are deliberately capped, for maximum exposure and meaningful conversations.</p></li><li><span class="num">04</span><h3>Four cities</h3><p>Sydney, Melbourne, Brisbane and Perth: Australia's major markets.</p></li></ol>
+    </div>
+    <figure class="frame"><img src="media/april-nurses-choice.jpg" alt="An exhibitor smiling at her Nurses Choice stand" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="reach">
+  <div class="wrap">
+    <dl><div><dt>15k+</dt><dd class="caps">Email subscribers</dd></div><div><dt>30%+</dt><dd class="caps">Email open rate</dd></div><div><dt>100k+</dt><dd class="caps">Weekly social reach</dd></div><div><dt>55k+</dt><dd class="caps">Social audience</dd></div></dl>
+  </div>
+</section>
+
+<section class="sec velvet">
+  <div class="wrap two">
+    <div>
+      <p class="eyebrow caps">The 2027 calendar</p>
+      <h2>Choose one event, several, <em>or the year.</em></h2>
+      <ol class="dates"><li class='star'><time>30 April 2027</time><h3>Aesthetic Business Awards</h3><p>Gala night · Crown Barangaroo, Sydney</p></li><li><time>2 May 2027</time><h3>ABM Sydney</h3><p>Sunday</p></li><li><time>May 2027</time><h3>ABM Melbourne</h3><p>W Melbourne · exact date to be confirmed</p></li><li><time>23 August 2027</time><h3>ABM Brisbane</h3></li><li><time>20 September 2027</time><h3>ABM Perth</h3></li></ol>
+    </div>
+    <figure class="frame"><img src="media/applause.jpg" alt="Delegates applauding at their tables" loading="lazy"></figure>
+  </div>
+  <div class="cta"><a class="button " href="mailto:nicole@aestheticcoach.com.au?subject=ABM%202027%20sponsorship%20prospectus"><span>Request the sponsorship prospectus</span><svg class="arrow" viewBox="0 0 34 12" width="34" height="12" aria-hidden="true" focusable="false"><path d="M0 6h32M27 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1"/></svg></a></div>
+</section>
+
+<section class="sec cream">
+  <div class="wrap narrow">
+    <p class="eyebrow caps">How we can work together</p>
+    <h2>Four ways <em>to show up.</em></h2>
+    <div class="carousel" role="region" aria-label="Ways to partner"><div class="slides"><article class="slide card way"><p class="num">01</p><h3>Event presence</h3><p class="strap">Exhibit, speak, connect, convert.</p><ul><li>Event exhibitor tables (limited availability)</li><li>Sponsored speaking opportunities (by invitation)</li><li>VIP experience branding: breakfasts, immersions, activations</li><li>Swag bag inclusion and delegate gifts</li><li>Live demonstrations and curated lead capture</li><li>ABM Summits and state-based networking workshops</li></ul></article><article class="slide card way"><p class="num">02</p><h3>Digital reach</h3><p class="strap">Your brand, delivered directly to decision-makers.</p><ul><li>Dedicated emails to our database</li><li>Website advertising and feature banners</li><li>Sponsored articles and editorial content</li><li>Podcast sponsorship and soundbite integrations</li><li>Lead generation and opt-in opportunities</li></ul></article><article class="slide card way"><p class="num">03</p><h3>Social media</h3><p class="strap">High engagement. High visibility. High credibility.</p><ul><li>Branded reels, tiles and short-form video</li><li>Co-branded giveaways and competitions</li><li>Influencer collaborations and content creator features</li><li>Spotlight posts before, during and after events</li><li>Collaborator partnership posts and advertising</li></ul></article><article class="slide card way"><p class="num">04</p><h3>Awards sponsorship</h3><p class="strap">Recognition. Prestige. Influence.</p><ul><li>Category sponsorship and award naming rights</li><li>On-stage presentation and brand promotion</li><li>Branded trophies, gift inclusions and winner features</li><li>Extensive post-event media coverage</li><li>Media partner and PR exposure</li></ul></article></div><div class="controls" hidden><span class="caps">Next way</span><div><button type="button" data-step="-1" aria-label="Previous">&larr;</button><span class="count" aria-live="polite"></span><button type="button" data-step="1" aria-label="Next">&rarr;</button></div></div></div>
+  </div>
+</section>
+
+<section class="awards" aria-labelledby="awards-title">
+  <span class="drape left" aria-hidden="true"></span><span class="drape right" aria-hidden="true"></span><span class="dust" aria-hidden="true"></span>
+  <div class="wrap inner">
+    <p class="eyebrow caps">The highlight · 30 April 2027</p>
+    <h2 id="awards-title">The Aesthetic Business <em>Awards.</em></h2>
+    <p class="copy">A black tie gala at Crown Barangaroo, Sydney. Align your brand with excellence and industry leadership.</p>
+    <figure class="screenframe"><video muted loop playsinline preload="none" poster="media/awards-film.jpg" src="media/awards-film.mp4" aria-label="Moments from a past Awards night"></video><figcaption><span class="caps">From a past Awards night</span><button type="button" class="hold">Pause</button></figcaption></figure>
+    <img class="trophy" src="media/trophy-piece.png" alt="The pink crystal Awards trophy" width="296" height="900" loading="lazy">
+    <div class="cta"><a class="button rose" href="mailto:nicole@aestheticcoach.com.au?subject=ABM%202027%20Awards%20sponsorship"><span>Sponsor an award</span><svg class="arrow" viewBox="0 0 34 12" width="34" height="12" aria-hidden="true" focusable="false"><path d="M0 6h32M27 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1"/></svg></a></div>
+    <p class="aside"><a href="https://aiwithsoulofficial.github.io/abm-awards-sponsors/">Coming as a guest? See the Awards night</a></p>
+  </div>
+</section>
+
+<section class="sec cream">
+  <div class="wrap narrow">
+    <p class="eyebrow caps">Partner perspectives</p>
+    <h2>In their <em>own words.</em></h2>
+    <div class="carousel" role="region" aria-label="What partners say"><div class="slides"><figure class="slide card word"><blockquote>Aesthetic Business Masters creates the perfect balance of business education, industry connection and genuine community. As a partner, Nurses Choice has had the opportunity to engage with clinic owners in a meaningful way while strengthening our visibility and relationships across the industry. The team’s passion and commitment are evident in everything they deliver.</blockquote><figcaption><cite>April Dunn</cite><span class="caps">Nurses Choice</span></figcaption></figure><figure class="slide card word"><blockquote>Aesthetic Business Masters brings together an incredible community of ambitious women, clinic owners and industry leaders who are genuinely invested in learning and growth. The energy is inspiring, the conversations are meaningful and the opportunities to create authentic connections are exceptional.</blockquote><figcaption><cite>Zena Chami</cite><span class="caps">Redox</span></figcaption></figure><figure class="slide card word"><blockquote>Partnering with Aesthetic Business Masters has been an exciting opportunity for Epicutis to connect with an influential and highly engaged Australian aesthetics community. The quality of the audience, content and overall event experience makes ABM an ideal platform for introducing innovative brands and building lasting industry relationships.</blockquote><figcaption><cite>Catherine Weinress</cite><span class="caps">Epicutis</span></figcaption></figure><figure class="slide card word"><blockquote>Aesthetic Business Masters delivers far more than brand exposure. It provides genuine access to clinic owners, business leaders and key decision-makers from across the aesthetics industry. The team is collaborative, proactive and committed to ensuring its partners receive meaningful value from every opportunity.</blockquote><figcaption><cite>Adeline Adams</cite><span class="caps">Hitech Medical</span></figcaption></figure><figure class="slide card word"><blockquote>The Aesthetic Business Masters community is highly engaged, forward-thinking and passionate about growing both clinically and commercially. The team creates an exceptional environment for education, connection and collaboration, making ABM an incredibly valuable platform for Circadia.</blockquote><figcaption><cite>Rachel Stevens</cite><span class="caps">Circadia</span></figcaption></figure><figure class="slide card word"><blockquote>Aesthetic Business Masters understands how to bring brands and clinic professionals together in a way that feels authentic and commercially valuable. The partnership extends well beyond the event itself, with ongoing promotion, content and opportunities that help keep our brands visible and connected to the industry.</blockquote><figcaption><cite>Paul Fister</cite><span class="caps">OmniDerm</span></figcaption></figure><figure class="slide card word"><blockquote>Partnering with Aesthetic Business Masters has given Monesthetica a valuable platform to connect directly with the people shaping the future of the aesthetics industry. The events are energetic, professionally delivered and carefully curated, creating real opportunities for brands to build awareness, relationships and trust.</blockquote><figcaption><cite>Phil De Dubois</cite><span class="caps">Monesthetica</span></figcaption></figure><figure class="slide card word"><blockquote>Aesthetic Business Masters has created something truly unique for the aesthetics industry. Their events bring together highly engaged clinic owners and decision-makers in an environment that encourages genuine conversations, meaningful connections and long-term partnerships. It is always a pleasure to be involved.</blockquote><figcaption><cite>Trevor Neale</cite><span class="caps">Aesthetic Bureau</span></figcaption></figure></div><div class="controls" hidden><span class="caps">Next partner</span><div><button type="button" data-step="-1" aria-label="Previous">&larr;</button><span class="count" aria-live="polite"></span><button type="button" data-step="1" aria-label="Next">&rarr;</button></div></div></div>
+    <div class="cta"><a class="button " href="mailto:nicole@aestheticcoach.com.au?subject=ABM%202027%20sponsorship%20prospectus"><span>Request the sponsorship prospectus</span><svg class="arrow" viewBox="0 0 34 12" width="34" height="12" aria-hidden="true" focusable="false"><path d="M0 6h32M27 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1"/></svg></a></div>
+  </div>
+</section>
+
+<figure class="bleed"><img src="media/goodie-bags-harbour.jpg" alt="Two delegates holding Aesthetic Business Masters bags by Sydney Harbour" loading="lazy"><figcaption class="wrap"><p class="bleed-line">Your brand goes <em>home with them.</em></p></figcaption></figure>
+
+<section class="sec velvet" id="enquire">
+  <div class="wrap narrow">
+    <div class="panel">
+      <img data-spin="0.12" src="media/tx/seal-slate.webp" alt="" width="110" height="110">
+      <h2>Let's find <em>your place.</em></h2>
+      <p class="copy">Tell Nicole about your brand, which events you want and what you would like to achieve.</p>
+      <ol class="steps"><li><b>1</b> Request the prospectus</li><li><b>2</b> Talk through the events and fit with Nicole</li><li><b>3</b> Sign your agreement and start</li></ol>
+      <div class="cta"><a class="button slate" href="mailto:nicole@aestheticcoach.com.au?subject=ABM%202027%20sponsorship%20prospectus"><span>Request the sponsorship prospectus</span><svg class="arrow" viewBox="0 0 34 12" width="34" height="12" aria-hidden="true" focusable="false"><path d="M0 6h32M27 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1"/></svg></a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot"><img src="media/abm-primary-white.png" alt="Aesthetic Business Masters" loading="lazy"></footer>
+<script>(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.carousel').forEach(box => {
+    const slides = [...box.querySelectorAll('.slide')], bar = box.querySelector('.controls'), count = box.querySelector('.count');
+    let at = 0, start = null;
+    const show = n => {
+      at = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => { s.classList.toggle('on', i === at); s.inert = i !== at; if (i !== at) s.querySelectorAll('video').forEach(v => v.pause()); });
+      count.textContent = String(at + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+    };
+    box.classList.add('ready'); bar.hidden = false; show(0);
+    bar.querySelectorAll('button').forEach(b => b.addEventListener('click', () => show(at + Number(b.dataset.step))));
+    box.addEventListener('touchstart', e => { start = e.changedTouches[0]; }, { passive: true });
+    box.addEventListener('touchend', e => {
+      if (!start) return;
+      const dx = e.changedTouches[0].clientX - start.clientX, dy = e.changedTouches[0].clientY - start.clientY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5) show(at + (dx < 0 ? 1 : -1));
+      start = null;
+    }, { passive: true });
+  });
+  // one voice at a time
+  document.querySelectorAll('.voice video').forEach(v => v.addEventListener('play', () => document.querySelectorAll('.voice video').forEach(o => { if (o !== v) o.pause(); })));
+  const film = document.querySelector('.screenframe video'), hold = document.querySelector('.hold');
+  let held = calm;
+  const label = () => { hold.textContent = film.paused ? 'Play' : 'Pause'; };
+  film.addEventListener('play', label); film.addEventListener('pause', label); label();
+  hold.addEventListener('click', () => { if (film.paused) { held = false; film.play().catch(() => {}); } else { held = true; film.pause(); } });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) film.pause(); else if (!held) film.play().catch(() => {}); }), { threshold: .2 }).observe(film);
+    const out = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) e.target.querySelectorAll('video').forEach(v => v.pause()); }));
+    out.observe(document.querySelector('.proof'));
+  }
+  if (calm) return;
+  const seals = [...document.querySelectorAll('[data-spin]')];
+  let queued = false;
+  const paint = () => { queued = false; seals.forEach(el => { el.style.rotate = (scrollY * Number(el.dataset.spin)).toFixed(2) + 'deg'; }); };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(paint); } }, { passive: true });
+})();
+</script>
+</body>
+</html>
