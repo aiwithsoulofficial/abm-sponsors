@@ -65,7 +65,7 @@ cite { display: block; font-style: normal; font-size: 28px; line-height: 1.1; }
 @keyframes dust { to { background-position: 0 900px, 170px 1390px; } }
 .inner { position: relative; z-index: 1; max-width: min(760px, 100% - 2 * var(--drape) - 8px); }
 .screenframe { margin-top: 36px; }
-.screenframe img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 55%; border: 8px solid var(--ivory); outline: 1px solid var(--rose); }
+.screenframe img, .screenframe video { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 55%; border: 8px solid var(--ivory); outline: 1px solid var(--rose); }
 .screenframe figcaption { display: flex; justify-content: space-between; align-items: center; gap: 8px 14px; flex-wrap: wrap; margin-top: 12px; color: #E7BDB9; }
 .screenframe .caps { font-size: 9px; }
 .hold { background: none; border: 0; border-bottom: 1px solid rgba(212,182,180,.6); color: var(--ivory); min-height: 44px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
@@ -93,7 +93,8 @@ h2 { color: var(--ivory); margin: 10px 0 16px; }
 .hero { padding-bottom: 6px; }
 .hero-film { position: relative; }
 .hero-film video { width: 100%; height: clamp(250px, 46vw, 560px); object-fit: cover; background: var(--shade); mask-image: linear-gradient(#000 58%, transparent); -webkit-mask-image: linear-gradient(#000 58%, transparent); }
-.hero-film .hold { position: absolute; top: 14px; right: var(--pad); min-height: 36px; padding-inline: 2px; background: none; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+.hero-ctrls { position: absolute; top: 14px; right: var(--pad); display: flex; gap: 18px; }
+.hero-film .hold { min-height: 36px; padding-inline: 2px; background: none; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
 .hero-grid { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: clamp(20px,5vw,70px); align-items: end; margin-top: 4px; }
 .hero-grid .cta { margin: 22px 0 0; }
 h1 { margin: 10px 0 14px; }
@@ -188,7 +189,7 @@ h1 { margin: 10px 0 14px; }
   .reach { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .awards { --drape: 30px; }
   .drape { width: 38px; }
-  .screenframe img { aspect-ratio: 4 / 3; border-width: 5px; }
+  .screenframe img, .screenframe video { aspect-ratio: 4 / 3; border-width: 5px; }
   .dates li { grid-template-columns: 1fr; }
   .dates p { grid-column: 1; }
   .shot.right { margin-left: 8%; }
@@ -269,7 +270,7 @@ h1 { margin: 10px 0 14px; }
 <header class="top wrap"><img src="media/web-horizontal-white.png" alt="Aesthetic Business Masters"><a class="caps enter" href="#enquire">Enquire</a></header>
 
 <section class="hero">
-  <figure class="hero-film"><video muted loop playsinline preload="auto" poster="media/awards-film.jpg" src="media/awards-film.mp4" aria-label="Moments from a past Aesthetic Business Awards night"></video><button type="button" class="hold">Pause</button></figure>
+  <figure class="hero-film"><video muted loop playsinline preload="auto" poster="media/conference-film.jpg" src="media/conference-film.mp4" aria-label="Highlights from Aesthetic Business Masters Sydney"></video><div class="hero-ctrls"><button type="button" class="hold sound" aria-pressed="false">Sound on</button><button type="button" class="hold pause">Pause</button></div></figure>
   <div class="wrap hero-grid">
     <div>
       <p class="eyebrow caps">Sponsorship and exhibiting · 2027</p>
@@ -403,7 +404,7 @@ h1 { margin: 10px 0 14px; }
     <p class="eyebrow caps">The highlight · 30 April 2027</p>
     <h2 id="awards-title">The Aesthetic Business <em>Awards.</em></h2>
     <p class="copy">A black tie gala at Crown Barangaroo, Sydney. Align your brand with excellence and industry leadership.</p>
-    <figure class="screenframe"><img src="media/awards-winners.jpg" alt="The award winners together on stage, arms raised, holding their pink crystal trophies" loading="lazy"><figcaption><span class="caps">The winners on stage at a past Awards night</span></figcaption></figure>
+    <figure class="screenframe"><video class="awards-film" muted loop playsinline preload="none" poster="media/awards-winners.jpg" src="media/awards-film.mp4" aria-label="Moments from a past Aesthetic Business Awards night, ending with the winners on stage"></video><figcaption><span class="caps">Moments from a past Awards night</span></figcaption></figure>
     <div class="flip" id="award-card">
       <div class="flip-inner">
         <div class="flip-face flip-front">
@@ -473,7 +474,10 @@ h1 { margin: 10px 0 14px; }
   });
   // one voice at a time
   document.querySelectorAll('.voice video').forEach(v => v.addEventListener('play', () => document.querySelectorAll('.voice video').forEach(o => { if (o !== v) o.pause(); })));
-  const film = document.querySelector('.hero-film video'), hold = document.querySelector('.hero-film .hold');
+  const film = document.querySelector('.hero-film video'), hold = document.querySelector('.hero-film .pause'), sound = document.querySelector('.hero-film .sound');
+  sound.addEventListener('click', () => { film.muted = !film.muted; sound.textContent = film.muted ? 'Sound on' : 'Sound off'; sound.setAttribute('aria-pressed', String(!film.muted)); if (!film.muted && film.paused) { held = false; film.play().catch(() => {}); } });
+  const af = document.querySelector('.awards-film');
+  if (af && !calm && 'IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { af.preload = 'auto'; af.play().catch(() => {}); } else af.pause(); }), { threshold: .3 }).observe(af);
   let held = calm;
   const label = () => { hold.textContent = film.paused ? 'Play' : 'Pause'; };
   film.addEventListener('play', label); film.addEventListener('pause', label); label();
