@@ -234,15 +234,19 @@ h1 { margin: 10px 0 14px; }
 @media (prefers-reduced-motion: reduce) { .flip, .flip-inner { transition: none; } .flip.is-flipped .flip-inner { transform: none; } .flip.is-flipped .flip-front { visibility: hidden; } .flip.is-flipped .flip-back { transform: none; } }
 /* Inside the room: conference photos and short stage loops, 4 Dec */
 .room .narrow { margin-bottom: clamp(26px, 4vw, 44px); }
-.room-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(150px, 17vw, 230px); grid-auto-flow: dense; gap: 8px; }
-.room-grid figure { margin: 0; position: relative; overflow: hidden; background: var(--navy); outline: 1px solid rgba(213,204,178,.22); }
-.room-grid img, .room-grid video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.room-grid .wide { grid-column: span 2; }
-.room-grid .tall { grid-row: span 2; }
-.room-grid .clip { grid-row: span 2; }
-.room-grid .clip::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(transparent, rgba(13,18,27,.35)); pointer-events: none; }
-.room-note { margin-top: 14px; text-align: center; color: var(--sand); font-size: 9px; }
-@media (max-width: 760px) { .room-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 40vw; gap: 6px; } }
+.strip { margin-top: clamp(26px, 4vw, 44px); }
+.strip-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.strip-head .caps { margin: 0; color: var(--sand); font-size: 10px; }
+.strip-nav { display: flex; gap: 10px; }
+.strip-nav button { width: 40px; height: 40px; border-radius: 50%; background: none; border: 1px solid rgba(213,204,178,.55); color: inherit; font-size: 16px; cursor: pointer; }
+.strip-track { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain; scrollbar-width: none; padding-bottom: 2px; }
+.strip-track::-webkit-scrollbar { display: none; }
+.strip-track figure { flex: 0 0 auto; margin: 0; height: clamp(300px, 34vw, 440px); scroll-snap-align: start; overflow: hidden; background: var(--navy); outline: 1px solid rgba(213,204,178,.22); position: relative; }
+.strip-track img, .strip-track video { display: block; height: 100%; width: auto; max-width: none; object-fit: cover; }
+.strip-track .clip { aspect-ratio: 9 / 16; }
+.strip-track .clip video { width: 100%; }
+.swipe { display: none; color: var(--sand); font-size: 9px; }
+@media (max-width: 760px) { .swipe { display: inline; } .strip-nav { display: none; } .strip-track figure { height: 62vw; max-height: 380px; } }
 .room-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: clamp(28px, 5vw, 70px); align-items: center; margin-bottom: clamp(28px, 4vw, 48px); }
 .room-intro { text-align: left; }
 .room-intro .copy { margin-inline: 0; }
@@ -383,8 +387,7 @@ h1 { margin: 10px 0 14px; }
 <section class="sec room" aria-labelledby="room-title">
   <div class="wrap">
     <div class="room-head"><div class="room-intro"><p class="eyebrow caps">Inside the room</p><h2 id="room-title">This is the room <em>you would be in.</em></h2><p class="copy">Full sessions, busy stands and the clinic owners you want to meet, all in one place.</p></div><div class="room-watch"><div class="carousel films" role="region" aria-label="Event highlight films"><div class="slides"><figure class="slide card film" data-title="ABM Brisbane"><div class="screen"><video controls playsinline preload="none" poster="media/conf/brisbane-film.jpg" src="media/conf/brisbane-film.mp4" aria-label="Highlights from Aesthetic Business Masters Brisbane, with music"></video></div><figcaption><cite>ABM Brisbane</cite><span class="caps">Highlights, sound on</span></figcaption></figure><figure class="slide card film" data-title="ABM Sydney"><div class="screen"><video controls playsinline preload="none" poster="media/conf/sydney-film.jpg" src="media/conf/sydney-film.mp4" aria-label="Highlights from Aesthetic Business Masters Sydney"></video></div><figcaption><cite>ABM Sydney</cite><span class="caps">Highlights, sound on</span></figcaption></figure></div><div class="controls" hidden><span class="caps">Next film</span><div><button type="button" data-step="-1" aria-label="Previous film">&larr;</button><span class="count" aria-live="polite"></span><button type="button" data-step="1" aria-label="Next film">&rarr;</button></div></div></div></div></div>
-    <div class="room-grid"><figure class="clip"><video muted loop playsinline preload="none" poster="media/conf/clip-stage.jpg" src="media/conf/clip-stage.mp4" aria-label="Speakers on stage and a packed room at Aesthetic Business Masters"></video></figure><figure class="wide"><img src="media/conf/melb-90.jpg" alt="A speaker on stage in a chandeliered ballroom, every table turned towards him" loading="lazy" decoding="async" style="object-position:62% 50%"></figure><figure class="tall"><img src="media/conf/melb-268.jpg" alt="A speaker in a green dress walking the stage, the ballroom listening" loading="lazy" decoding="async"></figure><figure><img src="media/conf/melb-392.jpg" alt="A crowd of delegates around the Knesko stand as the founder demonstrates a product" loading="lazy" decoding="async"></figure><figure><img src="media/conf/melb-99.jpg" alt="Three Circadia Australia representatives smiling at their stand" loading="lazy" decoding="async"></figure><figure class="clip"><video muted loop playsinline preload="none" poster="media/conf/clip-speakers.jpg" src="media/conf/clip-speakers.mp4" aria-label="Two speakers walking the stage at Aesthetic Business Masters"></video></figure><figure class="wide"><img src="media/conf/melb-351.jpg" alt="A live treatment demonstration on the Procell stand" loading="lazy" decoding="async"></figure><figure class="tall"><img src="media/conf/melb-93.jpg" alt="A speaker in a cable knit jumper presenting under the chandeliers" loading="lazy" decoding="async"></figure><figure><img src="media/conf/melb-30.jpg" alt="Delegates chatting with the Epicutis team on a busy exhibitor floor" loading="lazy" decoding="async"></figure><figure><img src="media/conf/melb-127.jpg" alt="Three exhibitors at the TR Pro and Medik8 stand" loading="lazy" decoding="async"></figure><figure class="clip"><video muted loop playsinline preload="none" poster="media/conf/clip-energy.jpg" src="media/conf/clip-energy.mp4" aria-label="The Aesthetic Business Masters team in pink on stage"></video></figure><figure class="wide"><img src="media/conf/melb-72.jpg" alt="Two hosts in pink scrubs on stage opening a session" loading="lazy" decoding="async"></figure><figure class="tall"><img src="media/conf/melb-456.jpg" alt="Delegates deep in conversation beside an exhibitor table" loading="lazy" decoding="async"></figure><figure><img src="media/conf/melb-123.jpg" alt="A delegate talking with the iS Clinical team at their stand" loading="lazy" decoding="async"></figure><figure><img src="media/conf/melb-33.jpg" alt="The Nurses Choice and Epicutis representatives at their shared stand" loading="lazy" decoding="async"></figure><figure class="wide"><img src="media/conf/melb-38.jpg" alt="Three exhibitors at the Dr Spiller and Aevitas stand" loading="lazy" decoding="async"></figure><figure class="wide"><img src="media/conf/melb-103.jpg" alt="A delegate filming a session on her phone from her table" loading="lazy" decoding="async" style="object-position:50% 52%"></figure></div>
-    <p class="room-note caps">From past Aesthetic Business Masters events</p>
+    <div class="strip" role="region" aria-label="Speakers on stage"><div class="strip-head"><p class="caps">On stage</p><span class="swipe caps" aria-hidden="true">Swipe &rarr;</span><div class="strip-nav"><button type="button" data-dir="-1" aria-label="Scroll back">&larr;</button><button type="button" data-dir="1" aria-label="Scroll forward">&rarr;</button></div></div><div class="strip-track" tabindex="0"><figure class="clip"><video muted loop playsinline preload="none" poster="media/conf/clip-stage.jpg" src="media/conf/clip-stage.mp4" aria-label="Speakers on stage and a packed room at Aesthetic Business Masters"></video></figure><figure><img src="media/conf/melb-268.jpg" alt="A speaker in a green dress walking the stage, the ballroom listening" loading="lazy" decoding="async"></figure><figure><img src="media/conf/melb-93.jpg" alt="A speaker in a cable knit jumper presenting under the chandeliers" loading="lazy" decoding="async"></figure><figure class="clip"><video muted loop playsinline preload="none" poster="media/conf/clip-speakers.jpg" src="media/conf/clip-speakers.mp4" aria-label="Two speakers walking the stage at Aesthetic Business Masters"></video></figure><figure><img src="media/conf/melb-90.jpg" alt="A speaker on stage in a chandeliered ballroom, every table turned towards him" loading="lazy" decoding="async" style="object-position:62% 50%"></figure><figure><img src="media/conf/melb-72.jpg" alt="Two hosts in pink scrubs on stage opening a session" loading="lazy" decoding="async"></figure><figure class="clip"><video muted loop playsinline preload="none" poster="media/conf/clip-energy.jpg" src="media/conf/clip-energy.mp4" aria-label="The Aesthetic Business Masters team in pink on stage"></video></figure></div></div>
   </div>
 </section>
 <div class="thread" aria-hidden="true"><i></i><b></b><i></i></div>
@@ -404,6 +407,10 @@ h1 { margin: 10px 0 14px; }
   </div>
 </section>
 
+<div class="thread" aria-hidden="true"><i></i><b></b><i></i></div>
+<section class="sec floor" aria-label="The exhibition floor">
+  <div class="wrap"><div class="strip" role="region" aria-label="Exhibitors on the floor"><div class="strip-head"><p class="caps">On the exhibition floor</p><span class="swipe caps" aria-hidden="true">Swipe &rarr;</span><div class="strip-nav"><button type="button" data-dir="-1" aria-label="Scroll back">&larr;</button><button type="button" data-dir="1" aria-label="Scroll forward">&rarr;</button></div></div><div class="strip-track" tabindex="0"><figure><img src="media/conf/melb-392.jpg" alt="A crowd of delegates around the Knesko stand as the founder demonstrates a product" loading="lazy" decoding="async"></figure><figure><img src="media/conf/melb-99.jpg" alt="Three Circadia Australia representatives smiling at their stand" loading="lazy" decoding="async"></figure><figure><img src="media/conf/melb-351.jpg" alt="A live treatment demonstration on the Procell stand" loading="lazy" decoding="async"></figure><figure><img src="media/conf/melb-30.jpg" alt="Delegates chatting with the Epicutis team on a busy exhibitor floor" loading="lazy" decoding="async"></figure><figure><img src="media/conf/melb-127.jpg" alt="Three exhibitors at the TR Pro and Medik8 stand" loading="lazy" decoding="async"></figure><figure><img src="media/conf/melb-123.jpg" alt="A delegate talking with the iS Clinical team at their stand" loading="lazy" decoding="async"></figure><figure><img src="media/conf/melb-33.jpg" alt="The Nurses Choice and Epicutis representatives at their shared stand" loading="lazy" decoding="async"></figure><figure><img src="media/conf/melb-38.jpg" alt="Three exhibitors at the Dr Spiller and Aevitas stand" loading="lazy" decoding="async"></figure><figure><img src="media/conf/melb-456.jpg" alt="Delegates deep in conversation beside an exhibitor table" loading="lazy" decoding="async"></figure></div></div></div>
+</section>
 <div class="thread" aria-hidden="true"><i></i><b></b><i></i></div>
 <section class="sec vip" aria-labelledby="vip-title">
   <div class="wrap vip-layout">
@@ -536,12 +543,18 @@ h1 { margin: 10px 0 14px; }
 </script>
 <script>
 (() => {
-  const vids = [...document.querySelectorAll('.room-grid video')]; if (!vids.length) return;
+  const vids = [...document.querySelectorAll('.strip video')]; if (!vids.length) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && !document.hidden) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: .35 });
   vids.forEach(v => io.observe(v));
   document.addEventListener('visibilitychange', () => { if (document.hidden) vids.forEach(v => v.pause()); });
 })();
+</script>
+<script>
+document.querySelectorAll('.strip').forEach(st => {
+  const t = st.querySelector('.strip-track');
+  st.querySelectorAll('.strip-nav button').forEach(b => b.addEventListener('click', () => t.scrollBy({ left: Number(b.dataset.dir) * t.clientWidth * .8, behavior: 'smooth' })));
+});
 </script>
 </body>
 </html>
