@@ -64,7 +64,7 @@ cite { display: block; font-style: normal; font-size: 28px; line-height: 1.1; }
 @keyframes dust { to { background-position: 0 900px, 170px 1390px; } }
 .inner { position: relative; z-index: 1; max-width: min(760px, 100% - 2 * var(--drape) - 8px); }
 .screenframe { margin-top: 36px; }
-.screenframe video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: 8px solid var(--ivory); outline: 1px solid var(--rose); }
+.screenframe img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 55%; border: 8px solid var(--ivory); outline: 1px solid var(--rose); }
 .screenframe figcaption { display: flex; justify-content: space-between; align-items: center; gap: 8px 14px; flex-wrap: wrap; margin-top: 12px; color: #E7BDB9; }
 .screenframe .caps { font-size: 9px; }
 .hold { background: none; border: 0; border-bottom: 1px solid rgba(212,182,180,.6); color: var(--ivory); min-height: 44px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
@@ -90,7 +90,9 @@ h2 { color: var(--ivory); margin: 10px 0 16px; }
 .copy { color: var(--linen); }
 
 .hero { padding-bottom: 6px; }
-.hero-photo img { width: 100%; height: clamp(250px, 46vw, 560px); object-fit: cover; mask-image: linear-gradient(#000 58%, transparent); -webkit-mask-image: linear-gradient(#000 58%, transparent); }
+.hero-film { position: relative; }
+.hero-film video { width: 100%; height: clamp(250px, 46vw, 560px); object-fit: cover; background: var(--shade); mask-image: linear-gradient(#000 58%, transparent); -webkit-mask-image: linear-gradient(#000 58%, transparent); }
+.hero-film .hold { position: absolute; top: 14px; right: var(--pad); min-height: 36px; padding-inline: 2px; background: none; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
 .hero-grid { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: clamp(20px,5vw,70px); align-items: end; margin-top: 4px; }
 .hero-grid .cta { margin: 22px 0 0; }
 h1 { margin: 10px 0 14px; }
@@ -180,7 +182,7 @@ h1 { margin: 10px 0 14px; }
   .reach { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .awards { --drape: 30px; }
   .drape { width: 38px; }
-  .screenframe video { aspect-ratio: 4 / 3; border-width: 5px; }
+  .screenframe img { aspect-ratio: 4 / 3; border-width: 5px; }
   .dates li { grid-template-columns: 1fr; }
   .dates p { grid-column: 1; }
   .shot.right { margin-left: 8%; }
@@ -193,7 +195,7 @@ h1 { margin: 10px 0 14px; }
 <header class="top wrap"><img src="media/web-horizontal-white.png" alt="Aesthetic Business Masters"><a class="caps enter" href="#enquire">Enquire</a></header>
 
 <section class="hero">
-  <figure class="hero-photo"><img src="media/panel.jpg" alt="A panel on stage at an Aesthetic Business Masters event, seen from the audience"></figure>
+  <figure class="hero-film"><video muted loop playsinline preload="auto" poster="media/awards-film.jpg" src="media/awards-film.mp4" aria-label="Moments from a past Aesthetic Business Awards night"></video><button type="button" class="hold">Pause</button></figure>
   <div class="wrap hero-grid">
     <div>
       <p class="eyebrow caps">Sponsorship and exhibiting · 2027</p>
@@ -279,8 +281,8 @@ h1 { margin: 10px 0 14px; }
       <ol class="why"><li><span class="num">01</span><h3>A curated audience</h3><p>Bespoke events attracting clinic owners, practice managers, nursepreneurs and franchise owners. Decision-makers who take action.</p></li><li><span class="num">02</span><h3>Built to bring leads</h3><p>Social media, podcast, email and event presence that converts.</p></li><li><span class="num">03</span><h3>Limited exhibitors</h3><p>Exhibitor numbers are deliberately capped, for maximum exposure and meaningful conversations.</p></li><li><span class="num">04</span><h3>Four cities</h3><p>Sydney, Melbourne, Brisbane and Perth: Australia's major markets.</p></li></ol>
     </div>
     <div class="stack">
-      <figure class="shot right"><div class="hair"><img src="media/april-nurses-choice.jpg" alt="An exhibitor smiling at her Nurses Choice stand" loading="lazy"></div><figcaption class="caps"><b>01</b><i></i><span>April from Nurses Choice, on the exhibitor floor</span></figcaption></figure>
-      <figure class="shot left"><div class="hair"><img src="media/applause.jpg" alt="Delegates applauding at their tables" loading="lazy"></div><figcaption class="caps"><b>02</b><i></i><span>The audience, Sydney</span></figcaption></figure>
+      <figure class="shot right"><div class="hair"><img src="media/exhibitor-floor.jpg" alt="Exhibitors talking with delegates at their stands on a busy exhibitor floor" style="object-position:72% 50%" loading="lazy"></div><figcaption class="caps"><b>01</b><i></i><span>Exhibitors and delegates, on the exhibitor floor</span></figcaption></figure>
+      <figure class="shot left"><div class="hair"><img src="media/awards-red-carpet.jpg" alt="A guest in a gown walking the red carpet as the room watches" loading="lazy"></div><figcaption class="caps"><b>02</b><i></i><span>The red carpet, Awards night</span></figcaption></figure>
     </div>
   </div>
   <div class="wrap">
@@ -311,7 +313,7 @@ h1 { margin: 10px 0 14px; }
     <p class="eyebrow caps">The highlight · 30 April 2027</p>
     <h2 id="awards-title">The Aesthetic Business <em>Awards.</em></h2>
     <p class="copy">A black tie gala at Crown Barangaroo, Sydney. Align your brand with excellence and industry leadership.</p>
-    <figure class="screenframe"><video muted loop playsinline preload="none" poster="media/awards-film.jpg" src="media/awards-film.mp4" aria-label="Moments from a past Awards night"></video><figcaption><span class="caps">From a past Awards night</span><button type="button" class="hold">Pause</button></figcaption></figure>
+    <figure class="screenframe"><img src="media/awards-winners.jpg" alt="The award winners together on stage, arms raised, holding their pink crystal trophies" loading="lazy"><figcaption><span class="caps">The winners on stage at a past Awards night</span></figcaption></figure>
     <img class="trophy" src="media/trophy-piece.png" alt="The pink crystal Awards trophy" width="296" height="900" loading="lazy">
     <div class="cta"><a class="button rose" href="mailto:nicole@aestheticcoach.com.au?subject=ABM%202027%20Awards%20sponsorship"><span>Sponsor an award</span><svg class="arrow" viewBox="0 0 34 12" width="34" height="12" aria-hidden="true" focusable="false"><path d="M0 6h32M27 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1"/></svg></a></div>
     <p class="aside"><a href="https://aiwithsoulofficial.github.io/abm-awards-sponsors/">Coming as a guest? See the Awards night</a></p>
@@ -326,7 +328,7 @@ h1 { margin: 10px 0 14px; }
       <div class="carousel" role="region" aria-label="What partners say"><div class="slides"><figure class="slide card word"><blockquote>Aesthetic Business Masters creates the perfect balance of business education, industry connection and genuine community. As a partner, Nurses Choice has had the opportunity to engage with clinic owners in a meaningful way while strengthening our visibility and relationships across the industry. The team’s passion and commitment are evident in everything they deliver.</blockquote><figcaption><cite>April Dunn</cite><span class="caps">Nurses Choice</span></figcaption></figure><figure class="slide card word"><blockquote>Aesthetic Business Masters brings together an incredible community of ambitious women, clinic owners and industry leaders who are genuinely invested in learning and growth. The energy is inspiring, the conversations are meaningful and the opportunities to create authentic connections are exceptional.</blockquote><figcaption><cite>Zena Chami</cite><span class="caps">Redox</span></figcaption></figure><figure class="slide card word"><blockquote>Partnering with Aesthetic Business Masters has been an exciting opportunity for Epicutis to connect with an influential and highly engaged Australian aesthetics community. The quality of the audience, content and overall event experience makes ABM an ideal platform for introducing innovative brands and building lasting industry relationships.</blockquote><figcaption><cite>Catherine Weinress</cite><span class="caps">Epicutis</span></figcaption></figure><figure class="slide card word"><blockquote>Aesthetic Business Masters delivers far more than brand exposure. It provides genuine access to clinic owners, business leaders and key decision-makers from across the aesthetics industry. The team is collaborative, proactive and committed to ensuring its partners receive meaningful value from every opportunity.</blockquote><figcaption><cite>Adeline Adams</cite><span class="caps">Hitech Medical</span></figcaption></figure><figure class="slide card word"><blockquote>The Aesthetic Business Masters community is highly engaged, forward-thinking and passionate about growing both clinically and commercially. The team creates an exceptional environment for education, connection and collaboration, making ABM an incredibly valuable platform for Circadia.</blockquote><figcaption><cite>Rachel Stevens</cite><span class="caps">Circadia</span></figcaption></figure><figure class="slide card word"><blockquote>Aesthetic Business Masters understands how to bring brands and clinic professionals together in a way that feels authentic and commercially valuable. The partnership extends well beyond the event itself, with ongoing promotion, content and opportunities that help keep our brands visible and connected to the industry.</blockquote><figcaption><cite>Paul Fister</cite><span class="caps">OmniDerm</span></figcaption></figure><figure class="slide card word"><blockquote>Partnering with Aesthetic Business Masters has given Monesthetica a valuable platform to connect directly with the people shaping the future of the aesthetics industry. The events are energetic, professionally delivered and carefully curated, creating real opportunities for brands to build awareness, relationships and trust.</blockquote><figcaption><cite>Phil De Dubois</cite><span class="caps">Monesthetica</span></figcaption></figure><figure class="slide card word"><blockquote>Aesthetic Business Masters has created something truly unique for the aesthetics industry. Their events bring together highly engaged clinic owners and decision-makers in an environment that encourages genuine conversations, meaningful connections and long-term partnerships. It is always a pleasure to be involved.</blockquote><figcaption><cite>Trevor Neale</cite><span class="caps">Aesthetic Bureau</span></figcaption></figure></div><div class="controls" hidden><span class="caps">Next partner</span><div><button type="button" data-step="-1" aria-label="Previous">&larr;</button><span class="count" aria-live="polite"></span><button type="button" data-step="1" aria-label="Next">&rarr;</button></div></div></div>
     </div>
     <div class="stack">
-      <figure class="shot right"><div class="hair"><img src="media/goodie-bags-harbour.jpg" alt="Two delegates holding Aesthetic Business Masters bags by Sydney Harbour" loading="lazy"></div><figcaption class="caps"><b>03</b><i></i><span>Your brand goes home with them. Sydney Harbour</span></figcaption></figure>
+      <figure class="shot right"><div class="hair"><img src="media/awards-arrivals.jpg" alt="Two smiling guests in evening wear on the Awards arrival plinth" loading="lazy"></div><figcaption class="caps"><b>03</b><i></i><span>Arrivals, Awards night</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -365,11 +367,12 @@ h1 { margin: 10px 0 14px; }
   });
   // one voice at a time
   document.querySelectorAll('.voice video').forEach(v => v.addEventListener('play', () => document.querySelectorAll('.voice video').forEach(o => { if (o !== v) o.pause(); })));
-  const film = document.querySelector('.screenframe video'), hold = document.querySelector('.hold');
+  const film = document.querySelector('.hero-film video'), hold = document.querySelector('.hero-film .hold');
   let held = calm;
   const label = () => { hold.textContent = film.paused ? 'Play' : 'Pause'; };
   film.addEventListener('play', label); film.addEventListener('pause', label); label();
   hold.addEventListener('click', () => { if (film.paused) { held = false; film.play().catch(() => {}); } else { held = true; film.pause(); } });
+  if (!calm) film.play().catch(() => {});
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) film.pause(); else if (!held) film.play().catch(() => {}); }), { threshold: .2 }).observe(film);
     const out = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) e.target.querySelectorAll('video').forEach(v => v.pause()); }));
