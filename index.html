@@ -68,7 +68,7 @@ cite { display: block; font-style: normal; font-size: 28px; line-height: 1.1; }
 .screenframe figcaption { display: flex; justify-content: space-between; align-items: center; gap: 8px 14px; flex-wrap: wrap; margin-top: 12px; color: #E7BDB9; }
 .screenframe .caps { font-size: 9px; }
 .hold { background: none; border: 0; border-bottom: 1px solid rgba(212,182,180,.6); color: var(--ivory); min-height: 44px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
-.trophy { height: clamp(210px, 28vw, 320px); width: auto; margin: 34px auto 0; filter: drop-shadow(0 0 24px rgba(255,170,205,.45)); }
+.trophy { width: clamp(150px, 18vw, 210px); height: auto; margin: 38px auto 0; }
 .aside { margin-top: 26px; font-size: 13px; }
 .aside a { display: inline-block; padding-block: 10px; border-bottom: 1px solid var(--rose); }
 
@@ -314,7 +314,7 @@ h1 { margin: 10px 0 14px; }
     <h2 id="awards-title">The Aesthetic Business <em>Awards.</em></h2>
     <p class="copy">A black tie gala at Crown Barangaroo, Sydney. Align your brand with excellence and industry leadership.</p>
     <figure class="screenframe"><img src="media/awards-winners.jpg" alt="The award winners together on stage, arms raised, holding their pink crystal trophies" loading="lazy"><figcaption><span class="caps">The winners on stage at a past Awards night</span></figcaption></figure>
-    <img class="trophy" src="media/trophy-piece.png" alt="The pink crystal Awards trophy" width="296" height="900" loading="lazy">
+    <img class="trophy" data-spin="0.12" src="media/tx/awards-seal-white.webp" alt="The Aesthetic Business Awards seal" width="400" height="400" loading="lazy">
     <div class="cta"><a class="button rose" href="mailto:nicole@aestheticcoach.com.au?subject=ABM%202027%20Awards%20sponsorship"><span>Sponsor an award</span><svg class="arrow" viewBox="0 0 34 12" width="34" height="12" aria-hidden="true" focusable="false"><path d="M0 6h32M27 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1"/></svg></a></div>
     <p class="aside"><a href="https://aiwithsoulofficial.github.io/abm-awards-sponsors/">Coming as a guest? See the Awards night</a></p>
   </div>
@@ -381,8 +381,10 @@ h1 { margin: 10px 0 14px; }
   if (calm) return;
   const seals = [...document.querySelectorAll('[data-spin]')];
   let queued = false;
-  const paint = () => { queued = false; seals.forEach(el => { el.style.rotate = (scrollY * Number(el.dataset.spin)).toFixed(2) + 'deg'; }); };
-  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(paint); } }, { passive: true });
+  // each seal sits upright (A at the top) when it is in the middle of the screen, and turns as it moves away
+  const paint = () => { queued = false; const mid = innerHeight / 2; seals.forEach(el => { const r = el.getBoundingClientRect(); el.style.rotate = ((mid - r.top - r.height / 2) * Number(el.dataset.spin)).toFixed(2) + 'deg'; }); };
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+  addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); paint();
 })();
 </script>
 </body>
