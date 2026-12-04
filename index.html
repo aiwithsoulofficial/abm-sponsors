@@ -70,7 +70,6 @@ cite { display: block; font-style: normal; font-size: 28px; line-height: 1.1; }
 .screenframe .caps { font-size: 9px; }
 .hold { background: none; border: 0; border-bottom: 1px solid rgba(212,182,180,.6); color: var(--ivory); min-height: 44px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
 .trophy { width: clamp(150px, 18vw, 210px); height: auto; margin: 38px auto 0; }
-.trophy.awards-logo { width: clamp(150px, 20vw, 200px); margin-top: 44px; }
 .aside { margin-top: 26px; font-size: 13px; }
 .aside a { display: inline-block; padding-block: 10px; border-bottom: 1px solid var(--rose); }
 
@@ -196,13 +195,37 @@ h1 { margin: 10px 0 14px; }
 .awards em, .awards .eyebrow { color: #D4B6B4; }
 .awards .eyebrow, .awards .screenframe figcaption, .awards .aside { font-family: Montserrat, Arial, sans-serif; font-weight: 400; }
 .awards .copy { color: #FFFAF6; }
-.awards .cats { margin: clamp(30px, 5vw, 56px) auto 8px; max-width: 680px; }
-.awards .cats h3 { margin: 10px 0 clamp(20px, 3vw, 30px); font: 400 clamp(26px, 3.6vw, 38px)/1.15 "ABA Display", "Gilda Display", Georgia, "Times New Roman", serif; color: #FFFAF6; text-wrap: balance; }
-.awards .cat-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; text-align: left; counter-reset: cat; }
-.awards .cat-list li { counter-increment: cat; display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: baseline; padding: 12px 0; border-top: 1px solid rgba(212,182,180,.28); font: 400 clamp(17px, 1.9vw, 20px)/1.3 "ABA Display", "Gilda Display", Georgia, serif; color: #FFFAF6; }
-.awards .cat-list li::before { content: counter(cat, decimal-leading-zero); font: 400 10px/1 Montserrat, Arial, sans-serif; letter-spacing: .16em; color: #D4B6B4; }
-.awards .cats .aside { margin-top: 18px; }
-@media (max-width: 640px) { .awards .cat-list { grid-template-columns: minmax(0, 1fr); } }
+/* Flip card: Sponsor an award -> the 2027 categories, 4 Dec */
+.flip { margin: clamp(36px, 5vw, 56px) auto 0; max-width: 660px; perspective: 1800px; transition: height .8s cubic-bezier(.6, 0, .2, 1); }
+.flip-inner { position: relative; height: 100%; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.6, 0, .2, 1); }
+.flip.is-flipped .flip-inner { transform: rotateY(180deg); }
+.flip-face { position: absolute; inset: 0 0 auto; -webkit-backface-visibility: hidden; backface-visibility: hidden; padding: clamp(30px, 5vw, 52px) clamp(20px, 4.5vw, 48px); }
+.flip-front { border: 1px solid rgba(212,182,180,.45); background: rgba(12,34,54,.55); box-shadow: inset 0 0 0 6px rgba(12,34,54,.4), inset 0 0 0 7px rgba(212,182,180,.22); }
+.flip-back { transform: rotateY(180deg); background: #FFFAF6; color: #112E44; box-shadow: 0 30px 80px rgba(0,0,0,.35), inset 0 0 0 6px #FFFAF6, inset 0 0 0 7px rgba(17,46,68,.25); }
+.flip .awards-logo { display: block; width: clamp(140px, 20vw, 190px); height: auto; margin: 0 auto 22px; }
+.flip h3 { margin: 10px 0 14px; font: 400 clamp(26px, 3.6vw, 38px)/1.15 "ABA Display", "Gilda Display", Georgia, "Times New Roman", serif; color: #FFFAF6; text-wrap: balance; }
+.flip h3:focus { outline: none; }
+.flip-line { margin: 0 auto 26px; max-width: 30em; font: 400 14px/1.6 Montserrat, Arial, sans-serif; color: #FFFAF6; }
+.flip-go { width: 100%; font: inherit; font-size: 11px; border: 0; cursor: pointer; }
+.flip-back .eyebrow { color: #8C6268; }
+.flip-back h3 { color: #112E44; }
+.flip-back h3 em { color: #A9787C; }
+.flip .cat-list { list-style: none; margin: 18px 0 0; padding: 0; text-align: left; counter-reset: cat; }
+.flip .cat-list li { counter-increment: cat; display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; min-height: 54px; padding: 8px 0; border-top: 1px solid rgba(17,46,68,.14); }
+.flip .cat-list li::before { content: counter(cat, decimal-leading-zero); font: 400 10px/1 Montserrat, Arial, sans-serif; letter-spacing: .16em; color: #8C6268; }
+.flip .cat-name { font: 400 clamp(16px, 1.9vw, 19px)/1.3 "ABA Display", "Gilda Display", Georgia, serif; color: #112E44; }
+.flip .cat-open { padding: 6px 10px; border: 1px solid #D4B6B4; background: #F6E9E5; font: 400 9.5px/1 Montserrat, Arial, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #8C6268; white-space: nowrap; }
+.flip .cat-spons { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.flip .cat-by { font: 400 8.5px/1 Montserrat, Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #6B707B; }
+.flip .cat-spons img { display: block; max-width: 110px; max-height: 32px; width: auto; height: auto; object-fit: contain; }
+.flip .cat-spons.no-logo::after { content: attr(data-name); font: 400 12px/1.2 Montserrat, Arial, sans-serif; color: #112E44; }
+.flip-back .button.slate { background: #112E44; color: #FFFAF6; box-shadow: inset 0 0 0 4px #112E44, inset 0 0 0 5px rgba(255,250,246,.45); }
+.flip-actions { display: grid; gap: 14px; margin-top: 26px; }
+.flip-back-btn { justify-self: center; padding: 10px 6px; background: none; border: 0; border-bottom: 1px solid rgba(17,46,68,.35); font: 400 10.5px/1 Montserrat, Arial, sans-serif; letter-spacing: .18em; color: #112E44; cursor: pointer; }
+.flip-note { margin: 14px 0 0; font: 400 12px/1.5 Montserrat, Arial, sans-serif; }
+.flip-note a { color: #112E44; border-bottom: 1px solid rgba(17,46,68,.35); }
+@media (max-width: 560px) { .flip .cat-list li { grid-template-columns: 26px minmax(0, 1fr); } .flip .cat-open, .flip .cat-spons { grid-column: 2; justify-self: start; align-items: flex-start; } }
+@media (prefers-reduced-motion: reduce) { .flip, .flip-inner { transition: none; } .flip.is-flipped .flip-inner { transform: none; } .flip.is-flipped .flip-front { visibility: hidden; } .flip.is-flipped .flip-back { transform: none; } }
 </style>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400&display=swap">
@@ -331,9 +354,24 @@ h1 { margin: 10px 0 14px; }
     <h2 id="awards-title">The Aesthetic Business <em>Awards.</em></h2>
     <p class="copy">A black tie gala at Crown Barangaroo, Sydney. Align your brand with excellence and industry leadership.</p>
     <figure class="screenframe"><img src="media/awards-winners.jpg" alt="The award winners together on stage, arms raised, holding their pink crystal trophies" loading="lazy"><figcaption><span class="caps">The winners on stage at a past Awards night</span></figcaption></figure>
-    <img class="trophy awards-logo" src="media/tx/awards-logo-stacked-foil.webp" alt="Aesthetic Business Awards" width="683" height="603" loading="lazy">
-    <div class="cats"><p class="eyebrow caps">The 2027 categories</p><h3>Choose the award your brand <em>stands behind.</em></h3><ol class="cat-list"><li>360 Business of the Year: People&rsquo;s Choice</li><li>Aesthetic Business MASTER</li><li>Best Membership Program</li><li>Best Multi-Faceted Marketing Campaign</li><li>Best Social Media Campaign</li><li>Business Coach of the Year</li><li>Clinic Culture</li><li>Educator of the Year</li><li>Event of the Year</li><li>Fit-Out of the Year</li><li>Inclusive Excellence Award</li><li>Master of Sustainability</li><li>Medical Aesthetic Entrepreneur of the Year</li><li>Medical Practice Manager of the Year</li><li>Nursepreneur of the Year</li><li>Practice Software of the Year: People&rsquo;s Choice</li><li>Website UX, Design &amp; Function</li><li>Wellness Champion</li></ol><p class="aside"><a href="https://aestheticbusinessmasters.com.au/awards/categories/">What each category recognises</a></p></div>
-    <div class="cta"><a class="button rose" href="mailto:nicole@aestheticcoach.com.au?subject=ABM%202027%20Awards%20sponsorship"><span>Sponsor an award</span><svg class="arrow" viewBox="0 0 34 12" width="34" height="12" aria-hidden="true" focusable="false"><path d="M0 6h32M27 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1"/></svg></a></div>
+    <div class="flip" id="award-card">
+      <div class="flip-inner">
+        <div class="flip-face flip-front">
+          <img class="awards-logo" src="media/tx/awards-logo-stacked-foil.webp" alt="Aesthetic Business Awards" width="683" height="603" loading="lazy">
+          <p class="eyebrow caps">Sponsor an award</p>
+          <h3>Choose the award your brand <em>stands behind.</em></h3>
+          <p class="flip-line">See every 2027 category, which ones already have a sponsor, and which are still open.</p>
+          <button class="button rose flip-go" type="button" aria-controls="award-back" aria-expanded="false"><span>See the categories available</span><svg class="arrow" viewBox="0 0 34 12" width="34" height="12" aria-hidden="true" focusable="false"><path d="M0 6h32M27 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1"/></svg></button>
+        </div>
+        <div class="flip-face flip-back" id="award-back" aria-hidden="true" inert>
+          <p class="eyebrow caps">The 2027 categories</p>
+          <h3 tabindex="-1">The 2027 awards. <em>Which one is yours?</em></h3>
+          <ol class="cat-list"><li class="taken"><span class="cat-name">360 Business of the Year: People&rsquo;s Choice</span><span class="cat-spons" data-name="High Tech Medical"><span class="cat-by">Sponsored by</span><img src="https://aestheticbusinessmasters.com.au/wp-content/uploads/2026/03/36.png" alt="High Tech Medical" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span></li><li class="open"><span class="cat-name">Aesthetic Business MASTER</span><span class="cat-open">Available</span></li><li class="open"><span class="cat-name">Best Membership Program</span><span class="cat-open">Available</span></li><li class="taken"><span class="cat-name">Best Multi-Faceted Marketing Campaign</span><span class="cat-spons" data-name="Online Marketing Gurus"><span class="cat-by">Sponsored by</span><img src="https://aestheticbusinessmasters.com.au/wp-content/uploads/2026/03/online.png" alt="Online Marketing Gurus" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span></li><li class="open"><span class="cat-name">Best Social Media Campaign</span><span class="cat-open">Available</span></li><li class="open"><span class="cat-name">Business Coach of the Year</span><span class="cat-open">Available</span></li><li class="open"><span class="cat-name">Clinic Culture</span><span class="cat-open">Available</span></li><li class="open"><span class="cat-name">Educator of the Year</span><span class="cat-open">Available</span></li><li class="open"><span class="cat-name">Event of the Year</span><span class="cat-open">Available</span></li><li class="open"><span class="cat-name">Fit-Out of the Year</span><span class="cat-open">Available</span></li><li class="open"><span class="cat-name">Inclusive Excellence Award</span><span class="cat-open">Available</span></li><li class="open"><span class="cat-name">Master of Sustainability</span><span class="cat-open">Available</span></li><li class="open"><span class="cat-name">Medical Aesthetic Entrepreneur of the Year</span><span class="cat-open">Available</span></li><li class="open"><span class="cat-name">Medical Practice Manager of the Year</span><span class="cat-open">Available</span></li><li class="open"><span class="cat-name">Nursepreneur of the Year</span><span class="cat-open">Available</span></li><li class="open"><span class="cat-name">Practice Software of the Year: People&rsquo;s Choice</span><span class="cat-open">Available</span></li><li class="taken"><span class="cat-name">Website UX, Design &amp; Function</span><span class="cat-spons" data-name="Online Marketing Gurus"><span class="cat-by">Sponsored by</span><img src="https://aestheticbusinessmasters.com.au/wp-content/uploads/2026/03/online.png" alt="Online Marketing Gurus" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span></li><li class="taken"><span class="cat-name">Wellness Champion</span><span class="cat-spons" data-name="Epicutis"><span class="cat-by">Sponsored by</span><img src="https://aestheticbusinessmasters.com.au/wp-content/uploads/2026/03/epicutis-logo.png" alt="Epicutis" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('no-logo');this.remove()"></span></li></ol>
+          <div class="flip-actions"><a class="button slate" href="mailto:nicole@aestheticcoach.com.au?subject=ABM%202027%20Awards%20category%20sponsorship"><span>Sponsor an award</span><svg class="arrow" viewBox="0 0 34 12" width="34" height="12" aria-hidden="true" focusable="false"><path d="M0 6h32M27 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1"/></svg></a><button class="flip-back-btn caps" type="button">Turn the card back</button></div>
+          <p class="flip-note"><a href="https://aestheticbusinessmasters.com.au/awards/categories/">What each category recognises</a></p>
+        </div>
+      </div>
+    </div>
     <p class="aside"><a href="https://aiwithsoulofficial.github.io/abm-awards-sponsors/">Coming as a guest? See the Awards night</a></p>
   </div>
 </section>
@@ -403,6 +441,29 @@ h1 { margin: 10px 0 14px; }
   const paint = () => { queued = false; const mid = innerHeight / 2; seals.forEach(el => { const r = el.getBoundingClientRect(); el.style.rotate = ((mid - r.top - r.height / 2) * Number(el.dataset.spin)).toFixed(2) + 'deg'; }); };
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); paint();
+})();
+</script>
+<script>
+(() => {
+  const card = document.getElementById('award-card'); if (!card) return;
+  const front = card.querySelector('.flip-front'), back = card.querySelector('.flip-back');
+  const go = card.querySelector('.flip-go'), home = card.querySelector('.flip-back-btn');
+  const fit = () => { card.style.height = (card.classList.contains('is-flipped') ? back : front).offsetHeight + 'px'; };
+  const set = flipped => {
+    card.classList.toggle('is-flipped', flipped);
+    go.setAttribute('aria-expanded', flipped);
+    back.toggleAttribute('inert', !flipped); back.setAttribute('aria-hidden', !flipped);
+    front.toggleAttribute('inert', flipped); front.setAttribute('aria-hidden', flipped);
+    fit();
+    const top = card.getBoundingClientRect().top;
+    if (top < 0 || top > innerHeight * .5) scrollBy({ top: top - 90, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    setTimeout(() => (flipped ? back.querySelector('h3') : go).focus({ preventScroll: true }), 500);
+  };
+  go.addEventListener('click', () => set(true));
+  home.addEventListener('click', () => set(false));
+  addEventListener('resize', fit); addEventListener('load', fit);
+  card.querySelectorAll('img').forEach(i => i.addEventListener('load', fit));
+  fit();
 })();
 </script>
 </body>
