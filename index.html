@@ -105,9 +105,9 @@ h1 { margin: 10px 0 14px; }
 .narrow .label::after { content: ""; flex: 0 0 34px; height: 1px; background: currentColor; opacity: .7; }
 .label span { min-width: 0; }
 
-.thread { display: flex; flex-direction: column; align-items: center; gap: 7px; padding-block: 4px; }
-.thread i { width: 1px; height: 26px; background: linear-gradient(transparent, rgba(213,204,178,.7)); }
-.thread i:last-child { transform: scaleY(-1); }
+.thread { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 10px; padding-block: 18px; }
+.thread i { width: clamp(70px, 18vw, 140px); height: 1px; background: linear-gradient(90deg, transparent, rgba(213,204,178,.7)); }
+.thread i:last-child { transform: scaleX(-1); }
 .thread b { width: 9px; height: 9px; border: 1px solid var(--sand); rotate: 45deg; }
 
 .halo { position: relative; padding-bottom: 34px; margin-bottom: 4px; }
@@ -141,6 +141,7 @@ h1 { margin: 10px 0 14px; }
 
 .framed { position: relative; text-align: center; padding: 40px 22px 18px; border: 1px solid rgba(213,204,178,.38); outline: 1px solid rgba(213,204,178,.2); outline-offset: -9px; background: linear-gradient(rgba(13,18,27,.35), rgba(13,18,27,.72)), url("media/tx/drape-slate.webp") center top / cover; }
 .framed-seal { width: 84px; margin: 0 auto 18px; }
+.framed-logo { display: block; width: clamp(130px, 34vw, 170px); height: auto; margin: 0 auto 22px; }
 .dates { list-style: none; margin-top: 8px; text-align: left; }
 .dates li { display: grid; grid-template-columns: 112px 1fr; gap: 2px 14px; align-items: baseline; padding: 13px 4px; border-top: 1px solid rgba(213,204,178,.28); }
 .dates time { font-size: 21px; color: var(--sand); line-height: 1.1; }
@@ -334,7 +335,7 @@ h1 { margin: 10px 0 14px; }
 <section class="sec">
   <div class="wrap two">
     <div class="framed">
-      <img class="framed-seal" data-spin="0.12" src="media/tx/seal-white.webp" alt="" width="84" height="84">
+      <img class="framed-logo" src="media/abm-primary-white.png" alt="Aesthetic Business Masters" width="3680" height="1839" loading="lazy">
       <p class="eyebrow caps">The 2027 calendar</p>
       <h2>Choose one event, several, <em>or the year.</em></h2>
       <ol class="dates"><li class='star'><time>30 April 2027</time><h3>Aesthetic Business Awards</h3><p>Gala night · Crown Sydney, Barangaroo</p></li><li><time>2 May 2027</time><h3>ABM Sydney</h3><p>Sheraton Grand</p></li><li><time>16 May 2027</time><h3>ABM Melbourne</h3><p>W Melbourne</p></li><li><time>23 August 2027</time><h3>ABM Brisbane</h3><p>W Brisbane</p></li><li><time>20 September 2027</time><h3>ABM Perth</h3><p>Rendezvous Hotel Scarborough</p></li></ol>
