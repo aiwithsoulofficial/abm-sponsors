@@ -265,9 +265,13 @@ h1 { margin: 10px 0 14px; }
 .room-films .room-film video { border-width: 4px; }
 .room-play { margin-top: 12px; text-align: center; color: var(--linen); font-size: 12px; }
 @media (max-width: 760px) { .room-films { width: 100%; } }
-.nicole .narrow { margin-bottom: 8px; text-align: center; }
+.nicole .narrow { margin-bottom: 8px; text-align: center; margin-inline: auto; }
 .nicole-film { max-width: 900px; margin-inline: auto; }
 .screenframe.nicole-film video { aspect-ratio: 16 / 9; object-position: 50% 50%; background: var(--navy); }
+.founders { display: grid; grid-template-columns: minmax(0, 256fr) minmax(0, 81fr); gap: clamp(18px, 2.4vw, 30px); max-width: 1120px; margin-inline: auto; align-items: start; }
+.founders .nicole-film { max-width: none; margin-inline: 0; }
+.screenframe.alfie-film video { aspect-ratio: 9 / 16; object-position: 50% 50%; background: var(--navy); }
+@media (max-width: 760px) { .founders { grid-template-columns: 1fr; } .founders .alfie-film { width: min(300px, 100%); margin-inline: auto; } }
 .films.carousel { margin: 0 auto; max-width: 340px; }
 .film figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 12px; }
 .film figcaption cite { font-size: 22px; }
@@ -299,8 +303,11 @@ h1 { margin: 10px 0 14px; }
 
 <section class="sec nicole" aria-labelledby="nicole-title">
   <div class="wrap">
-    <div class="narrow"><p class="eyebrow caps">From the founder</p><h2 id="nicole-title">A word from <em>Nicole.</em></h2></div>
+    <div class="narrow"><p class="eyebrow caps">From the founders</p><h2 id="nicole-title">A word from <em>Nicole and Alfie.</em></h2></div>
+    <div class="founders">
     <figure class="screenframe nicole-film"><video controls playsinline preload="metadata" src="https://files.leadconnectorhq.com/file/6b128e856afbbd33f389c36e/nicole-interview-landscape.mp4#t=0.5" aria-label="Nicole Montgomery, founder of Aesthetic Business Masters, in interview"></video><figcaption><span class="caps">Nicole Montgomery, founder, Aesthetic Business Masters</span></figcaption></figure>
+    <figure class="screenframe alfie-film"><video controls playsinline preload="metadata" poster="media/founders/alfie.jpg" aria-label="Alfie Lombardi, co-founder of Aesthetic Business Masters, on why brands sponsor"><source src="media/founders/alfie.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="media/founders/alfie.vtt" default></video><figcaption><span class="caps">Alfie Lombardi, co-founder, Aesthetic Business Masters</span></figcaption></figure>
+    </div>
   </div>
 </section>
 <div class="thread" aria-hidden="true"><i></i><b></b><i></i></div>
